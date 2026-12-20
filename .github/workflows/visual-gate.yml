@@ -23,7 +23,7 @@ concurrency:
 jobs:
   visual:
     name: Pixel diff
-    runs-on: ubuntu-latest
+    runs-on: pcnaid-ibm
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
       options: --ipc=host
@@ -202,7 +202,7 @@ jobs:
     name: Grok vision audit
     needs: visual
     if: ${{ always() && needs.visual.outputs.has-screenshots == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: pcnaid-ibm
     permissions:
       actions: read
       contents: read
@@ -241,7 +241,7 @@ jobs:
     name: Workers AI vision audit
     needs: visual
     if: ${{ always() && needs.visual.outputs.has-screenshots == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: pcnaid-ibm
     permissions:
       actions: read
       contents: read
@@ -285,7 +285,7 @@ jobs:
     name: Claude vision audit
     needs: visual
     if: ${{ always() && needs.visual.outputs.has-screenshots == 'true' && github.event_name != 'push' }}
-    runs-on: ubuntu-latest
+    runs-on: pcnaid-ibm
     permissions:
       actions: read
       contents: read
@@ -359,7 +359,7 @@ jobs:
       - vision-workersai
       - vision-claude
     if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.visual.result == 'success' && needs.vision-grok.result == 'success' && needs.vision-workersai.result == 'success' && (needs.vision-claude.result == 'success' || needs.vision-claude.result == 'skipped') }}
-    runs-on: ubuntu-latest
+    runs-on: pcnaid-ibm
     environment: production
     permissions:
       contents: read
