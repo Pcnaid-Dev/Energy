@@ -359,7 +359,7 @@ jobs:
       - vision-workersai
       - vision-claude
     if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.visual.result == 'success' && needs.vision-grok.result == 'success' && needs.vision-workersai.result == 'success' && (needs.vision-claude.result == 'success' || needs.vision-claude.result == 'skipped') }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.PCNAID_TRUSTED_RUNNER || 'pcnaid-ibm-trusted' }}
     environment: production
     permissions:
       contents: read
